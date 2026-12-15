@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131b22">
+  <title>Harbor Signal · Playable Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./showcase.css">
+  <script type="module" src="./showcase.mjs"></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="wordmark" href="./"><span class="mark" aria-hidden="true"></span>Playable Lab</a>
+    <nav aria-label="Main navigation">
+      <a href="#case">Pipeline</a>
+      <a href="./lab.html?replay">Replay</a>
+      <a href="./lab.html?studio">Studio</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="showcase-title">
+      <div class="intro">
+        <p class="kicker">Applied AI for playable ads</p>
+        <h1 id="showcase-title">From brief<br> to playable</h1>
+        <p class="intro-copy">Playable Lab turns a creative brief into game concepts, builds a playable, and checks that its rules work before the art pass.</p>
+        <div class="intro-actions">
+          <a class="primary" id="play" href="#signal">Play Harbor Signal</a>
+          <a class="quiet-link" href="#case">See the AI pipeline <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <section class="signal" id="signal" aria-labelledby="signal-title" tabindex="-1">
+        <div class="scene" aria-hidden="true">
+          <div class="scene-frame">
+            <img src="./harbor-signal.webp" width="1500" height="1000" alt="" fetchpriority="high">
+            <span class="signal-beam"></span>
+            <span class="aperture"></span>
+          </div>
+        </div>
+        <div class="console">
+          <div class="game-title">
+            <h2 id="signal-title">Harbor Signal</h2>
+            <button id="reset-signal" type="button" disabled>Reset</button>
+          </div>
+          <p class="instructions">Match three of a kind. Three amber lenses light the beacon.</p>
+          <div class="board" id="signal-board" role="group" aria-label="Signal parts"></div>
+          <div class="tray-line"><span>Workbench</span><span id="sets">0 / 4 sets</span></div>
+          <div class="tray" id="signal-tray" role="group" aria-label="Workbench slots"></div>
+        </div>
+        <div class="signal-status">
+          <span class="status-light" aria-hidden="true"></span>
+          <p id="signal-status" role="status">Loading the signal station</p>
+        </div>
+        <noscript><p>Enable JavaScript to play. The recorded run is available from the case study.</p></noscript>
+      </section>
+      <p class="hero-credit">Board and rule from a recorded Vertex run · Scene, names and interaction authored for this portfolio</p>
+    </section>
+
+    <section id="case" class="case-study" aria-labelledby="case-title">
+      <div class="case-head">
+        <div>
+          <p class="kicker">The recorded Vertex run behind the board</p>
+          <h2 id="case-title">Make the mechanic work first</h2>
+        </div>
+        <a class="quiet-link" href="./lab.html?replay">Open the Lantern Wax Seal replay <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="case-lede">One night-market brief went through this chain on Vertex AI. Each step is labelled with where it came from. The replay holds the inputs, checks, receipts and artwork, and plays offline.</p>
+
+      <ol class="chain">
+        <li>
+          <p class="source real">Vertex · recorded</p>
+          <h3>Concepts</h3>
+          <p>Gemini 4 Neon (high thinking) returned three concepts as schema-validated JSON. Lantern Wax Seal: match three pears to release three sealed plums.</p>
+          <p class="tech">Structured output</p>
+        </li>
+        <li>
+          <p class="source real">Vertex · recorded</p>
+          <h3>Board and rules</h3>
+          <p>Neon (medium) filled the board and rule schema of a hand-written Tray Match engine. The browser, replay and checker all run that engine.</p>
+          <p class="tech">Structured output · closed schema</p>
+        </li>
+        <li>
+          <p class="source fault">Injected on purpose</p>
+          <h3>Controlled fault</h3>
+          <p>We changed the trigger from pear to plum. All three plums start sealed, so the rule can never fire. This is a planted regression, not a model mistake.</p>
+          <p class="tech">Regression test for repair</p>
+        </li>
+        <li>
+          <p class="source code">Local verifier · deterministic</p>
+          <h3>State-space check</h3>
+          <p>A capped breadth-first search explored 248 states. It found no reachable unlock and no clear path, and the intent check failed.</p>
+          <p class="tech">BFS verification</p>
+        </li>
+        <li>
+          <p class="source real">Vertex · recorded</p>
+          <h3>Bounded repair</h3>
+          <p>Neon was required to call <code>verify_current_prototype</code>, got the verifier result back, and returned a one-rule patch: plum to pear. Rechecked: 5 of 5 checks pass, cleared in 12 taps.</p>
+          <p class="tech">Function calling · structured patch</p>
+        </li>
+        <li>
+          <p class="source real">Vertex · recorded</p>
+          <h3>Art and visual QC</h3>
+          <p>Only after the check passed, Nano Banana 3 made a 1K background guided by a style reference. Neon then reviewed palette match, board readability and a clean scene. All passed.</p>
+          <p class="tech">Reference-guided image · VLM QC</p>
+        </li>
+        <li>
+          <p class="source code">Local ledger · deterministic</p>
+          <h3>Budget guard</h3>
+          <p>Before every request the ledger reserved an upper cost estimate against a hard $10 cap, then settled it from the returned token usage.</p>
+          <p class="tech">Pre-request reservation</p>
+        </li>
+      </ol>
+
+      <div class="facts">
+        <section aria-labelledby="authored-title">
+          <h3 id="authored-title">What is authored</h3>
+          <p><strong>Harbor Signal</strong> plays the recorded board and rule. Its maritime names, lighthouse scene (built-in ImageGen), interface and motion were made separately for this portfolio. They are not output of the pipeline.</p>
+          <p><strong>Studio and Orchard Sort</strong> are an offline fixture. They walk the same steps with saved data and make no model calls.</p>
+        </section>
+        <section aria-labelledby="cost-title">
+          <h3 id="cost-title">Measured cost</h3>
+          <dl class="cost">
+            <div><dt>$0.354758</dt><dd>Gross usage at list prices for all 18 metered requests in this project, including the memory pilot</dd></div>
+            <div><dt>$5.239595</dt><dd>Reservations still held for 52 rate-limited (HTTP 429) requests. Not charges.</dd></div>
+            <div><dt>$5.594353 / $10</dt><dd>Counted by the budget guard</dd></div>
+          </dl>
+          <p class="fine">Cloud invoice and credit offsets have not been verified.</p>
+        </section>
+        <section aria-labelledby="limits-title">
+          <h3 id="limits-title">Limits</h3>
+          <p>This is one engine with four tile kinds and three rule effects. It does not show general playable generation, free-form code generation, autonomous tool choice, a model error found in the wild, or a proven gain in creative quality.</p>
+          <p>A small memory pilot was inconclusive. It planned nine held-out runs: three briefs, each with memory off, memory on and full context. Six completed and all six passed the mechanical checks. Memory off 3/3, memory on 2/3, full context 1/3. Three runs hit HTTP 429, and no brief completed all three conditions. The completed pairs show no mechanical gain. Memory off already passed every case, so this metric has a ceiling. No independent human creative rating was done.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

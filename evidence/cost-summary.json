@@ -1,0 +1,55 @@
+{
+  "currency": "USD",
+  "capUsd": 10,
+  "meteredRequests": 18,
+  "http429": 52,
+  "meteredGrossUsd": 0.354758,
+  "retainedReservationsUsd": 5.239595,
+  "guardrailTotalUsd": 5.594353,
+  "invoiceReconciled": false,
+  "note": "Gross published on-demand list prices applied to billed token modalities and thinking. Reservations are an upper-bound guard for unresolved (HTTP 429) requests, not charges. Cloud invoice and credit offsets have not been reconciled.",
+  "byStage": [
+    {
+      "stage": "Concepts",
+      "model": "gemini-4-neon",
+      "completed": 1,
+      "http429": 0,
+      "grossUsd": 0.02874
+    },
+    {
+      "stage": "Prototype",
+      "model": "gemini-4-neon",
+      "completed": 11,
+      "http429": 43,
+      "grossUsd": 0.231796
+    },
+    {
+      "stage": "Verification tool",
+      "model": "gemini-4-neon",
+      "completed": 3,
+      "http429": 2,
+      "grossUsd": 0.008488
+    },
+    {
+      "stage": "Repair",
+      "model": "gemini-4-neon",
+      "completed": 1,
+      "http429": 4,
+      "grossUsd": 0.011976
+    },
+    {
+      "stage": "Artwork",
+      "model": "gemini-nano-banana-3",
+      "completed": 1,
+      "http429": 0,
+      "grossUsd": 0.051915
+    },
+    {
+      "stage": "Artwork QC",
+      "model": "gemini-4-neon",
+      "completed": 1,
+      "http429": 3,
+      "grossUsd": 0.021843
+    }
+  ]
+}

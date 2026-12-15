@@ -1,0 +1,1010 @@
+{
+  "source": "vertex",
+  "model": "gemini-4-neon",
+  "location": "us",
+  "createdAt": "2026-12-13T18:20:46.173Z",
+  "trainingIds": [
+    "night-market-unlock",
+    "greenhouse-lock",
+    "workshop-rescue"
+  ],
+  "totals": [
+    {
+      "mode": "off",
+      "passed": 3,
+      "attempted": 3,
+      "errors": 0,
+      "promptTokens": 2174,
+      "outputTokens": 394,
+      "thoughtTokens": 3223,
+      "totalTokens": 5791
+    },
+    {
+      "mode": "on",
+      "passed": 2,
+      "attempted": 3,
+      "errors": 1,
+      "promptTokens": null,
+      "outputTokens": null,
+      "thoughtTokens": null,
+      "totalTokens": null
+    },
+    {
+      "mode": "full-context",
+      "passed": 1,
+      "attempted": 3,
+      "errors": 2,
+      "promptTokens": null,
+      "outputTokens": null,
+      "thoughtTokens": null,
+      "totalTokens": null
+    }
+  ],
+  "results": [
+    {
+      "case": "autumn-gate",
+      "mode": "off",
+      "passed": true,
+      "checks": {
+        "mechanical": true,
+        "lockCount": true,
+        "reservedKinds": true,
+        "witnessed": true,
+        "simultaneous": true
+      },
+      "validation": [
+        {
+          "name": "Contract",
+          "status": "pass",
+          "detail": "The board must contain one triple of each of the four tile kinds"
+        },
+        {
+          "name": "Creative intent",
+          "status": "pass",
+          "detail": "Matching plum must trigger unlock exactly"
+        },
+        {
+          "name": "State invariants",
+          "status": "pass",
+          "detail": "Explored transitions preserve tile accounting and lock membership"
+        },
+        {
+          "name": "Rule in play",
+          "status": "pass",
+          "detail": "Observed unlock in play"
+        },
+        {
+          "name": "Clear path",
+          "status": "pass",
+          "detail": "Board cleared in 12 taps"
+        }
+      ],
+      "spec": {
+        "tiles": [
+          {
+            "kind": "plum",
+            "locked": false
+          },
+          {
+            "kind": "apple",
+            "locked": false
+          },
+          {
+            "kind": "pear",
+            "locked": false
+          },
+          {
+            "kind": "plum",
+            "locked": false
+          },
+          {
+            "kind": "apple",
+            "locked": false
+          },
+          {
+            "kind": "pear",
+            "locked": false
+          },
+          {
+            "kind": "apple",
+            "locked": false
+          },
+          {
+            "kind": "plum",
+            "locked": false
+          },
+          {
+            "kind": "berry",
+            "locked": true
+          },
+          {
+            "kind": "berry",
+            "locked": true
+          },
+          {
+            "kind": "pear",
+            "locked": true
+          },
+          {
+            "kind": "berry",
+            "locked": true
+          }
+        ],
+        "rules": [
+          {
+            "event": "match",
+            "kind": "plum",
+            "effect": "unlock"
+          }
+        ]
+      },
+      "model": "gemini-4-neon",
+      "inputCharacters": 1025,
+      "usage": {
+        "promptTokenCount": 720,
+        "candidatesTokenCount": 126,
+        "totalTokenCount": 2197,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 720
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 126
+          }
+        ],
+        "thoughtsTokenCount": 1351
+      },
+      "receipt": {
+        "id": "4536a102-5fbe-4275-9341-e7f29359b793",
+        "stage": "Prototype",
+        "model": "gemini-4-neon",
+        "location": "us",
+        "thinking": "MEDIUM",
+        "reservedMicros": 101482,
+        "responseId": "V-Aea9f2BuCEw-UPsInSiAM",
+        "status": 200,
+        "modelVersion": "gemini-4-neon",
+        "usage": {
+          "promptTokenCount": 720,
+          "candidatesTokenCount": 126,
+          "totalTokenCount": 2197,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 720
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 126
+            }
+          ],
+          "thoughtsTokenCount": 1351
+        },
+        "costMicros": 26747,
+        "at": "2026-12-13T18:13:58.524Z"
+      },
+      "memoryIds": [],
+      "latencyMs": 24613
+    },
+    {
+      "case": "autumn-gate",
+      "mode": "on",
+      "error": "Vertex Prototype HTTP 429 · Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.",
+      "latencyMs": 25856
+    },
+    {
+      "case": "autumn-gate",
+      "mode": "full-context",
+      "passed": true,
+      "checks": {
+        "mechanical": true,
+        "lockCount": true,
+        "reservedKinds": true,
+        "witnessed": true,
+        "simultaneous": true
+      },
+      "validation": [
+        {
+          "name": "Contract",
+          "status": "pass",
+          "detail": "The board must contain one triple of each of the four tile kinds"
+        },
+        {
+          "name": "Creative intent",
+          "status": "pass",
+          "detail": "Matching plum must trigger unlock exactly"
+        },
+        {
+          "name": "State invariants",
+          "status": "pass",
+          "detail": "Explored transitions preserve tile accounting and lock membership"
+        },
+        {
+          "name": "Rule in play",
+          "status": "pass",
+          "detail": "Observed unlock in play"
+        },
+        {
+          "name": "Clear path",
+          "status": "pass",
+          "detail": "Board cleared in 12 taps"
+        }
+      ],
+      "spec": {
+        "tiles": [
+          {
+            "kind": "plum",
+            "locked": false
+          },
+          {
+            "kind": "apple",
+            "locked": false
+          },
+          {
+            "kind": "pear",
+            "locked": true
+          },
+          {
+            "kind": "berry",
+            "locked": false
+          },
+          {
+            "kind": "apple",
+            "locked": true
+          },
+          {
+            "kind": "plum",
+            "locked": false
+          },
+          {
+            "kind": "berry",
+            "locked": true
+          },
+          {
+            "kind": "pear",
+            "locked": false
+          },
+          {
+            "kind": "berry",
+            "locked": true
+          },
+          {
+            "kind": "apple",
+            "locked": false
+          },
+          {
+            "kind": "plum",
+            "locked": false
+          },
+          {
+            "kind": "pear",
+            "locked": false
+          }
+        ],
+        "rules": [
+          {
+            "event": "match",
+            "kind": "plum",
+            "effect": "unlock"
+          }
+        ]
+      },
+      "model": "gemini-4-neon",
+      "inputCharacters": 1620,
+      "usage": {
+        "promptTokenCount": 845,
+        "candidatesTokenCount": 125,
+        "totalTokenCount": 2252,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 845
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 125
+          }
+        ],
+        "thoughtsTokenCount": 1282
+      },
+      "receipt": {
+        "id": "5f87dc90-c2de-4084-ad07-78a1b66c2040",
+        "stage": "Prototype",
+        "model": "gemini-4-neon",
+        "location": "us",
+        "thinking": "MEDIUM",
+        "reservedMicros": 103604,
+        "responseId": "heAea56xAfbM_dQPy5mnqQs",
+        "status": 200,
+        "modelVersion": "gemini-4-neon",
+        "usage": {
+          "promptTokenCount": 845,
+          "candidatesTokenCount": 125,
+          "totalTokenCount": 2252,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 845
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 125
+            }
+          ],
+          "thoughtsTokenCount": 1282
+        },
+        "costMicros": 26004,
+        "at": "2026-12-13T18:14:42.609Z"
+      },
+      "memoryIds": [
+        "night-market-unlock",
+        "greenhouse-lock",
+        "workshop-rescue"
+      ],
+      "latencyMs": 13723
+    },
+    {
+      "case": "lunchbox-rescue",
+      "mode": "on",
+      "passed": true,
+      "checks": {
+        "mechanical": true,
+        "lockCount": true,
+        "reservedKinds": true,
+        "witnessed": true,
+        "simultaneous": true
+      },
+      "validation": [
+        {
+          "name": "Contract",
+          "status": "pass",
+          "detail": "The board must contain one triple of each of the four tile kinds"
+        },
+        {
+          "name": "Creative intent",
+          "status": "pass",
+          "detail": "Matching pear must trigger returnOldest exactly"
+        },
+        {
+          "name": "State invariants",
+          "status": "pass",
+          "detail": "Explored transitions preserve tile accounting and lock membership"
+        },
+        {
+          "name": "Rule in play",
+          "status": "pass",
+          "detail": "Observed returnOldest in play"
+        },
+        {
+          "name": "Clear path",
+          "status": "pass",
+          "detail": "Board cleared in 12 taps"
+        }
+      ],
+      "spec": {
+        "tiles": [
+          {
+            "kind": "apple",
+            "locked": false
+          },
+          {
+            "kind": "pear",
+            "locked": false
+          },
+          {
+            "kind": "berry",
+            "locked": false
+          },
+          {
+            "kind": "plum",
+            "locked": false
+          },
+          {
+            "kind": "pear",
+            "locked": false
+          },
+          {
+            "kind": "apple",
+            "locked": false
+          },
+          {
+            "kind": "plum",
+            "locked": false
+          },
+          {
+            "kind": "berry",
+            "locked": false
+          },
+          {
+            "kind": "plum",
+            "locked": false
+          },
+          {
+            "kind": "berry",
+            "locked": false
+          },
+          {
+            "kind": "pear",
+            "locked": false
+          },
+          {
+            "kind": "apple",
+            "locked": false
+          }
+        ],
+        "rules": [
+          {
+            "event": "match",
+            "kind": "pear",
+            "effect": "returnOldest"
+          }
+        ]
+      },
+      "model": "gemini-4-neon",
+      "inputCharacters": 1423,
+      "usage": {
+        "promptTokenCount": 805,
+        "candidatesTokenCount": 128,
+        "totalTokenCount": 1711,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 805
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 128
+          }
+        ],
+        "thoughtsTokenCount": 778
+      },
+      "receipt": {
+        "id": "c560b20f-0d29-44a2-9c5c-a408d1106217",
+        "stage": "Prototype",
+        "model": "gemini-4-neon",
+        "location": "us",
+        "thinking": "MEDIUM",
+        "reservedMicros": 102901,
+        "responseId": "neAea9WiNMKN0ekP08qq6Ao",
+        "status": 200,
+        "modelVersion": "gemini-4-neon",
+        "usage": {
+          "promptTokenCount": 805,
+          "candidatesTokenCount": 128,
+          "totalTokenCount": 1711,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 805
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 128
+            }
+          ],
+          "thoughtsTokenCount": 778
+        },
+        "costMicros": 17606,
+        "at": "2026-12-13T18:15:04.164Z"
+      },
+      "memoryIds": [
+        "workshop-rescue",
+        "night-market-unlock"
+      ],
+      "latencyMs": 19088
+    },
+    {
+      "case": "lunchbox-rescue",
+      "mode": "full-context",
+      "error": "Vertex Prototype HTTP 429 · Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.",
+      "latencyMs": 25773
+    },
+    {
+      "case": "lunchbox-rescue",
+      "mode": "off",
+      "passed": true,
+      "checks": {
+        "mechanical": true,
+        "lockCount": true,
+        "reservedKinds": true,
+        "witnessed": true,
+        "simultaneous": true
+      },
+      "validation": [
+        {
+          "name": "Contract",
+          "status": "pass",
+          "detail": "The board must contain one triple of each of the four tile kinds"
+        },
+        {
+          "name": "Creative intent",
+          "status": "pass",
+          "detail": "Matching pear must trigger returnOldest exactly"
+        },
+        {
+          "name": "State invariants",
+          "status": "pass",
+          "detail": "Explored transitions preserve tile accounting and lock membership"
+        },
+        {
+          "name": "Rule in play",
+          "status": "pass",
+          "detail": "Observed returnOldest in play"
+        },
+        {
+          "name": "Clear path",
+          "status": "pass",
+          "detail": "Board cleared in 12 taps"
+        }
+      ],
+      "spec": {
+        "tiles": [
+          {
+            "kind": "apple",
+            "locked": false
+          },
+          {
+            "kind": "pear",
+            "locked": false
+          },
+          {
+            "kind": "berry",
+            "locked": false
+          },
+          {
+            "kind": "plum",
+            "locked": false
+          },
+          {
+            "kind": "pear",
+            "locked": false
+          },
+          {
+            "kind": "apple",
+            "locked": false
+          },
+          {
+            "kind": "plum",
+            "locked": false
+          },
+          {
+            "kind": "berry",
+            "locked": false
+          },
+          {
+            "kind": "plum",
+            "locked": false
+          },
+          {
+            "kind": "pear",
+            "locked": false
+          },
+          {
+            "kind": "berry",
+            "locked": false
+          },
+          {
+            "kind": "apple",
+            "locked": false
+          }
+        ],
+        "rules": [
+          {
+            "event": "match",
+            "kind": "pear",
+            "effect": "returnOldest"
+          }
+        ]
+      },
+      "model": "gemini-4-neon",
+      "inputCharacters": 1035,
+      "usage": {
+        "promptTokenCount": 723,
+        "candidatesTokenCount": 128,
+        "totalTokenCount": 1587,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 723
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 128
+          }
+        ],
+        "thoughtsTokenCount": 736
+      },
+      "receipt": {
+        "id": "763197cc-58fd-4a50-8f04-1c85fbb2c16e",
+        "stage": "Prototype",
+        "model": "gemini-4-neon",
+        "location": "us",
+        "thinking": "MEDIUM",
+        "reservedMicros": 101515,
+        "responseId": "xuAea62GLaCI0ekPrLuHqQc",
+        "status": 200,
+        "modelVersion": "gemini-4-neon",
+        "usage": {
+          "promptTokenCount": 723,
+          "candidatesTokenCount": 128,
+          "totalTokenCount": 1587,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 723
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 128
+            }
+          ],
+          "thoughtsTokenCount": 736
+        },
+        "costMicros": 16642,
+        "at": "2026-12-13T18:15:45.529Z"
+      },
+      "memoryIds": [],
+      "latencyMs": 10944
+    },
+    {
+      "case": "delivery-crate",
+      "mode": "full-context",
+      "error": "Vertex Prototype HTTP 429 · Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.",
+      "latencyMs": 25797
+    },
+    {
+      "case": "delivery-crate",
+      "mode": "off",
+      "passed": true,
+      "checks": {
+        "mechanical": true,
+        "lockCount": true,
+        "reservedKinds": true,
+        "witnessed": true,
+        "simultaneous": true
+      },
+      "validation": [
+        {
+          "name": "Contract",
+          "status": "pass",
+          "detail": "The board must contain one triple of each of the four tile kinds"
+        },
+        {
+          "name": "Creative intent",
+          "status": "pass",
+          "detail": "Matching apple must trigger unlock and returnOldest exactly"
+        },
+        {
+          "name": "State invariants",
+          "status": "pass",
+          "detail": "Explored transitions preserve tile accounting and lock membership"
+        },
+        {
+          "name": "Rule in play",
+          "status": "pass",
+          "detail": "Observed unlock and returnOldest in play"
+        },
+        {
+          "name": "Clear path",
+          "status": "pass",
+          "detail": "Board cleared in 12 taps"
+        }
+      ],
+      "spec": {
+        "tiles": [
+          {
+            "kind": "apple",
+            "locked": false
+          },
+          {
+            "kind": "pear",
+            "locked": false
+          },
+          {
+            "kind": "berry",
+            "locked": false
+          },
+          {
+            "kind": "plum",
+            "locked": true
+          },
+          {
+            "kind": "berry",
+            "locked": false
+          },
+          {
+            "kind": "apple",
+            "locked": false
+          },
+          {
+            "kind": "pear",
+            "locked": true
+          },
+          {
+            "kind": "plum",
+            "locked": false
+          },
+          {
+            "kind": "plum",
+            "locked": false
+          },
+          {
+            "kind": "berry",
+            "locked": false
+          },
+          {
+            "kind": "pear",
+            "locked": false
+          },
+          {
+            "kind": "apple",
+            "locked": false
+          }
+        ],
+        "rules": [
+          {
+            "event": "match",
+            "kind": "apple",
+            "effect": "unlock"
+          },
+          {
+            "event": "match",
+            "kind": "apple",
+            "effect": "returnOldest"
+          }
+        ]
+      },
+      "model": "gemini-4-neon",
+      "inputCharacters": 1057,
+      "usage": {
+        "promptTokenCount": 731,
+        "candidatesTokenCount": 140,
+        "totalTokenCount": 2007,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 731
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 140
+          }
+        ],
+        "thoughtsTokenCount": 1136
+      },
+      "receipt": {
+        "id": "c9b6307c-8b87-43f9-bc78-b21161b021ef",
+        "stage": "Prototype",
+        "model": "gemini-4-neon",
+        "location": "us",
+        "thinking": "MEDIUM",
+        "reservedMicros": 101588,
+        "responseId": "-OAea7LWK52T0ekP_63MwQE",
+        "status": 200,
+        "modelVersion": "gemini-4-neon",
+        "usage": {
+          "promptTokenCount": 731,
+          "candidatesTokenCount": 140,
+          "totalTokenCount": 2007,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 731
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 140
+            }
+          ],
+          "thoughtsTokenCount": 1136
+        },
+        "costMicros": 23467,
+        "at": "2026-12-13T18:16:37.008Z"
+      },
+      "memoryIds": [],
+      "latencyMs": 21066
+    },
+    {
+      "case": "delivery-crate",
+      "mode": "on",
+      "passed": true,
+      "checks": {
+        "mechanical": true,
+        "lockCount": true,
+        "reservedKinds": true,
+        "witnessed": true,
+        "simultaneous": true
+      },
+      "validation": [
+        {
+          "name": "Contract",
+          "status": "pass",
+          "detail": "The board must contain one triple of each of the four tile kinds"
+        },
+        {
+          "name": "Creative intent",
+          "status": "pass",
+          "detail": "Matching apple must trigger unlock and returnOldest exactly"
+        },
+        {
+          "name": "State invariants",
+          "status": "pass",
+          "detail": "Explored transitions preserve tile accounting and lock membership"
+        },
+        {
+          "name": "Rule in play",
+          "status": "pass",
+          "detail": "Observed unlock and returnOldest in play"
+        },
+        {
+          "name": "Clear path",
+          "status": "pass",
+          "detail": "Board cleared in 12 taps"
+        }
+      ],
+      "spec": {
+        "tiles": [
+          {
+            "kind": "apple",
+            "locked": false
+          },
+          {
+            "kind": "pear",
+            "locked": false
+          },
+          {
+            "kind": "berry",
+            "locked": false
+          },
+          {
+            "kind": "plum",
+            "locked": false
+          },
+          {
+            "kind": "apple",
+            "locked": false
+          },
+          {
+            "kind": "pear",
+            "locked": true
+          },
+          {
+            "kind": "berry",
+            "locked": false
+          },
+          {
+            "kind": "plum",
+            "locked": true
+          },
+          {
+            "kind": "apple",
+            "locked": false
+          },
+          {
+            "kind": "pear",
+            "locked": false
+          },
+          {
+            "kind": "berry",
+            "locked": false
+          },
+          {
+            "kind": "plum",
+            "locked": false
+          }
+        ],
+        "rules": [
+          {
+            "event": "match",
+            "kind": "apple",
+            "effect": "unlock"
+          },
+          {
+            "event": "match",
+            "kind": "apple",
+            "effect": "returnOldest"
+          }
+        ]
+      },
+      "model": "gemini-4-neon",
+      "inputCharacters": 1445,
+      "usage": {
+        "promptTokenCount": 813,
+        "candidatesTokenCount": 140,
+        "totalTokenCount": 2191,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 813
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 140
+          }
+        ],
+        "thoughtsTokenCount": 1238
+      },
+      "receipt": {
+        "id": "e37e7b8e-29f1-41cb-b2a2-96c781f22947",
+        "stage": "Prototype",
+        "model": "gemini-4-neon",
+        "location": "us",
+        "thinking": "MEDIUM",
+        "reservedMicros": 102974,
+        "responseId": "IOEea9WxMoGt0ekPoaz-2AM",
+        "status": 200,
+        "modelVersion": "gemini-4-neon",
+        "usage": {
+          "promptTokenCount": 813,
+          "candidatesTokenCount": 140,
+          "totalTokenCount": 2191,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 813
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 140
+            }
+          ],
+          "thoughtsTokenCount": 1238
+        },
+        "costMicros": 25420,
+        "at": "2026-12-13T18:17:19.541Z"
+      },
+      "memoryIds": [
+        "workshop-rescue",
+        "night-market-unlock"
+      ],
+      "latencyMs": 40051
+    }
+  ],
+  "helped": {
+    "on": [],
+    "fullContext": []
+  },
+  "hurt": {
+    "on": [],
+    "fullContext": []
+  },
+  "interpretation": "First-draft mechanical comparison. Creative quality was not rated."
+}

@@ -1,0 +1,305 @@
+[
+  {
+    "concept": {
+      "title": "Lantern Wax Seal",
+      "pitch": "Three ripe pears gleam open on the quiet stall cloth while the remaining plums wait beneath tied paper wraps. Tapping the three pears packs a match into the closing paper crate, snapping every wax seal open together so the final fruit rush reads at a glance without sound.",
+      "art": "Dark indigo night-market wood surrounds a calm, uncluttered center cloth bathed in soft orchard-green shadows. Warm paper-lantern amber highlights the open pears, while locked tiles wear crisp cream paper wraps with crimson twine that visibly bursts away on match.",
+      "behavior": "unlock",
+      "trigger": "pear"
+    },
+    "spec": {
+      "tiles": [
+        {
+          "kind": "apple",
+          "locked": false
+        },
+        {
+          "kind": "pear",
+          "locked": false
+        },
+        {
+          "kind": "plum",
+          "locked": true
+        },
+        {
+          "kind": "berry",
+          "locked": false
+        },
+        {
+          "kind": "plum",
+          "locked": true
+        },
+        {
+          "kind": "pear",
+          "locked": false
+        },
+        {
+          "kind": "berry",
+          "locked": false
+        },
+        {
+          "kind": "apple",
+          "locked": false
+        },
+        {
+          "kind": "berry",
+          "locked": false
+        },
+        {
+          "kind": "apple",
+          "locked": false
+        },
+        {
+          "kind": "pear",
+          "locked": false
+        },
+        {
+          "kind": "plum",
+          "locked": true
+        }
+      ],
+      "rules": [
+        {
+          "event": "match",
+          "kind": "pear",
+          "effect": "unlock"
+        }
+      ]
+    },
+    "report": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "Contract",
+          "status": "pass",
+          "detail": "The board must contain one triple of each of the four tile kinds"
+        },
+        {
+          "name": "Creative intent",
+          "status": "pass",
+          "detail": "Matching pear must trigger unlock exactly"
+        },
+        {
+          "name": "State invariants",
+          "status": "pass",
+          "detail": "Explored transitions preserve tile accounting and lock membership"
+        },
+        {
+          "name": "Rule in play",
+          "status": "pass",
+          "detail": "Observed unlock in play"
+        },
+        {
+          "name": "Clear path",
+          "status": "pass",
+          "detail": "Board cleared in 12 taps"
+        }
+      ],
+      "solution": [
+        0,
+        1,
+        3,
+        5,
+        10,
+        2,
+        4,
+        11,
+        6,
+        7,
+        8,
+        9
+      ],
+      "states": 470,
+      "witnesses": {
+        "unlock": [
+          1,
+          5,
+          10
+        ]
+      }
+    },
+    "receipt": {
+      "id": "c3347e0f-fc0d-4a77-a091-5e78ab7e0207",
+      "stage": "Prototype",
+      "model": "gemini-4-neon",
+      "thinking": "MEDIUM",
+      "reservedMicros": 94392,
+      "responseId": "I94ea7mzB5S_-eQPiLX2kQo",
+      "status": 200,
+      "modelVersion": "gemini-4-neon",
+      "usage": {
+        "promptTokenCount": 864,
+        "candidatesTokenCount": 126,
+        "totalTokenCount": 1794,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 864
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 126
+          }
+        ],
+        "thoughtsTokenCount": 804
+      },
+      "costMicros": 16542,
+      "at": "2026-12-13T18:04:29.724Z"
+    }
+  },
+  {
+    "concept": {
+      "title": "Last-Call Crate Rescue",
+      "pitch": "A stray plum and berry already crowd two slots of the five-slot paper crate, leaving exact room for three crisp apples. Completing the apple triple clears the slot and visibly pops the oldest stray tile back onto the stall board, rescuing the crate from overflow before closing.",
+      "art": "Deep indigo twilight frames a quiet matte slate center and a warm lantern-lit corrugated paper crate below. Bright apples trimmed with orchard-green leaves draw the first tap, and a bold golden motion arc clearly tracks the oldest unmatched fruit hopping back to the cloth.",
+      "behavior": "rescue",
+      "trigger": "apple"
+    },
+    "spec": {
+      "tiles": [
+        {
+          "kind": "plum",
+          "locked": false
+        },
+        {
+          "kind": "apple",
+          "locked": false
+        },
+        {
+          "kind": "berry",
+          "locked": false
+        },
+        {
+          "kind": "pear",
+          "locked": false
+        },
+        {
+          "kind": "apple",
+          "locked": false
+        },
+        {
+          "kind": "pear",
+          "locked": false
+        },
+        {
+          "kind": "apple",
+          "locked": false
+        },
+        {
+          "kind": "plum",
+          "locked": false
+        },
+        {
+          "kind": "berry",
+          "locked": false
+        },
+        {
+          "kind": "pear",
+          "locked": false
+        },
+        {
+          "kind": "plum",
+          "locked": false
+        },
+        {
+          "kind": "berry",
+          "locked": false
+        }
+      ],
+      "rules": [
+        {
+          "event": "match",
+          "kind": "apple",
+          "effect": "returnOldest"
+        }
+      ]
+    },
+    "report": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "Contract",
+          "status": "pass",
+          "detail": "The board must contain one triple of each of the four tile kinds"
+        },
+        {
+          "name": "Creative intent",
+          "status": "pass",
+          "detail": "Matching apple must trigger returnOldest exactly"
+        },
+        {
+          "name": "State invariants",
+          "status": "pass",
+          "detail": "Explored transitions preserve tile accounting and lock membership"
+        },
+        {
+          "name": "Rule in play",
+          "status": "pass",
+          "detail": "Observed returnOldest in play"
+        },
+        {
+          "name": "Clear path",
+          "status": "pass",
+          "detail": "Board cleared in 12 taps"
+        }
+      ],
+      "solution": [
+        0,
+        1,
+        2,
+        7,
+        10,
+        3,
+        5,
+        9,
+        4,
+        8,
+        11,
+        6
+      ],
+      "states": 1736,
+      "witnesses": {
+        "returnOldest": [
+          0,
+          1,
+          4,
+          6
+        ]
+      }
+    },
+    "receipt": {
+      "id": "894c8e74-e8a5-44f5-a09a-0e63a281e03c",
+      "stage": "Prototype",
+      "model": "gemini-4-neon",
+      "thinking": "MEDIUM",
+      "reservedMicros": 94458,
+      "responseId": "Lt4ea6RLxb7U8g_H4pDIBg",
+      "status": 200,
+      "modelVersion": "gemini-4-neon",
+      "usage": {
+        "promptTokenCount": 868,
+        "candidatesTokenCount": 128,
+        "totalTokenCount": 1920,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 868
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 128
+          }
+        ],
+        "thoughtsTokenCount": 924
+      },
+      "costMicros": 18384,
+      "at": "2026-12-13T18:04:41.006Z"
+    }
+  }
+]

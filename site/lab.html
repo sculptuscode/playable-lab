@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f3eb">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#f6f3eb">
+  <title>Playable Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./" aria-label="Playable Lab home"><span class="brand-mark" aria-hidden="true"></span>Playable Lab</a>
+    <nav aria-label="Workspace">
+      <button id="studio-tab" class="nav-button" aria-current="page">Studio</button>
+      <button id="replay-tab" class="nav-button">Replay</button>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p id="page-context" class="eyebrow" hidden>Recorded prototype</p>
+        <h1 id="page-title">Playable Studio</h1>
+        <p id="page-deck">Turn a creative brief into a playable ad</p>
+      </div>
+      <p id="provenance" class="provenance">Offline fixture <span>·</span> No model calls</p>
+    </section>
+
+    <nav id="workflow" class="workflow" aria-label="Production steps">
+      <button id="step-brief" aria-current="step">Brief</button>
+      <button id="step-concepts" disabled>Concepts</button>
+      <button id="step-playable" disabled>Playable</button>
+      <button id="step-verification" disabled>Verification</button>
+      <button id="step-final" disabled>Final</button>
+    </nav>
+
+    <div class="layout studio single">
+      <section id="game-column" class="game-column" hidden aria-label="Playable preview">
+        <div id="game" class="game">
+          <div class="game-heading">
+            <div><p class="eyebrow">Tray match</p><h2 id="game-title">The harvest crate</h2></div>
+            <button id="reset" class="reset" aria-label="Reset board">Reset</button>
+          </div>
+          <p id="instructions">Tap fruit to collect three of a kind.</p>
+          <div class="board-frame"><img id="artwork" alt="" hidden><div id="board" class="board" role="group" aria-label="Fruit board"></div></div>
+          <div class="tray-head"><span>Sorting tray</span><span id="matches">0 / 4 sets</span></div>
+          <div id="tray" class="tray" role="group" aria-label="Sorting tray"></div>
+          <p id="game-status" class="game-status" role="status"></p>
+        </div>
+        <p id="art-source" class="game-caption">Original interface artwork</p>
+      </section>
+
+      <section id="replay-panel" class="panel" aria-labelledby="case-title" hidden>
+        <div class="panel-title replay-heading">
+          <p class="eyebrow">Case notes</p>
+          <label id="saved-run-label" class="mode-label" hidden>Saved run
+            <select id="saved-run"><option value="live">Lantern Wax Seal</option><option value="fixture">Orchard Sort fixture</option></select>
+          </label>
+        </div>
+        <h2 id="case-title">Why the crate stayed shut</h2>
+        <p id="case-summary"></p>
+        <div id="versions" class="segmented" role="group" aria-label="Prototype version">
+          <button id="before" aria-pressed="false">Before repair</button>
+          <button id="after" aria-pressed="true">Validated build</button>
+        </div>
+        <details class="case-brief" id="case-validation"><summary>Verification results</summary><div id="case-checks"></div></details>
+        <details class="case-brief">
+          <summary>Brief and competing concepts</summary>
+          <div id="case-context"></div>
+        </details>
+        <div class="actions">
+          <button id="open-studio" class="primary">Open Studio</button>
+          <label class="file-control">Import replay<input id="import" type="file" accept=".json,application/json"></label>
+        </div>
+      </section>
+
+      <section id="studio-panel" class="panel studio-panel" aria-labelledby="studio-heading">
+        <div class="panel-title studio-title">
+          <h2 id="studio-heading" tabindex="-1">Write the brief</h2>
+        </div>
+        <form id="brief-form">
+          <label for="brief">Brief</label>
+          <textarea id="brief" required maxlength="1200" rows="3"></textarea>
+          <label for="criteria">Creative criteria</label>
+          <textarea id="criteria" required maxlength="800" rows="3"></textarea>
+          <button class="primary" type="submit" id="generate">Load fixture concepts</button>
+        </form>
+        <p id="studio-status" class="feedback" role="status"></p>
+        <section id="concept-stage" hidden>
+          <p class="stage-help">Choose a concept to build its playable board.</p>
+          <div id="concepts" class="concepts"></div>
+        </section>
+        <section id="playable-stage" hidden>
+          <p id="playable-pitch" class="stage-help"></p>
+          <p class="stage-help">Play a few moves, then check whether the board can be cleared and its special rule fires.</p>
+          <button id="verify" class="primary">Verify playable</button>
+        </section>
+        <section id="verify-stage" hidden>
+          <p id="verify-outcome" class="stage-help"></p>
+          <div id="studio-checks"></div>
+          <details id="repair-note" hidden><summary>Initial checks and repair</summary><div id="repair-detail"></div></details>
+          <div class="actions"><button id="repair" class="primary" hidden>Repair one rule</button>
+          <button id="finish" class="primary" hidden>Continue to final</button></div>
+        </section>
+        <section id="art-stage" hidden>
+          <p id="art-help"></p>
+          <label id="reference-label" class="reference" for="reference">Style reference
+            <input type="file" id="reference" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <p id="art-review" class="feedback" hidden></p>
+          <button id="apply-art" class="primary">Apply fixture artwork</button>
+          <button id="save-replay" class="primary" hidden>Download replay</button>
+        </section>
+        <details id="notes-stage" hidden>
+          <summary>Trial notes and exports</summary>
+          <form id="decision-form">
+            <label for="reason">Approval or rejection reason</label>
+            <textarea id="reason" required maxlength="400" rows="2"></textarea>
+            <div class="actions">
+              <button class="secondary" name="verdict" value="approved">Approve</button>
+              <button class="secondary" name="verdict" value="rejected">Reject</button>
+            </div>
+          </form>
+          <div class="actions exports">
+            <button id="save-notes" class="secondary">Export trial notes</button>
+          </div>
+        </details>
+      </section>
+    </div>
+    <p id="replay-status" role="status"></p>
+  </main>
+</body>
+</html>

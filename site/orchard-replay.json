@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "source": "fixture",
+  "artwork": "Original interface artwork",
+  "brief": "Create a tactile, one-thumb playable for a cozy orchard game. Make the payoff feel like opening a fresh crate of fruit.",
+  "criteria": "Teach matching in one sentence. Make the first special effect visible. Keep all controls usable with one thumb.",
+  "concepts": [
+    {
+      "title": "Orchard Sort",
+      "pitch": "Match three apples to open the rest of the harvest crate.",
+      "art": "An orchard packing table with clay fruit, leaf green and honeyed light.",
+      "behavior": "unlock",
+      "trigger": "apple"
+    },
+    {
+      "title": "Second Pick",
+      "pitch": "Match three pears to send the oldest stray fruit back for another chance.",
+      "art": "A blue enamel sorting table and ripe summer fruit.",
+      "behavior": "rescue",
+      "trigger": "pear"
+    },
+    {
+      "title": "Market Rush",
+      "pitch": "Match three berries to open the crate and send a stray fruit back to the board.",
+      "art": "A lively market stall with berry red and warm ochre.",
+      "behavior": "cascade",
+      "trigger": "berry"
+    }
+  ],
+  "concept": {
+    "title": "Orchard Sort",
+    "pitch": "Match three apples to open the rest of the harvest crate.",
+    "art": "An orchard packing table with clay fruit, leaf green and honeyed light.",
+    "behavior": "unlock",
+    "trigger": "apple"
+  },
+  "initial": {
+    "tiles": [
+      {
+        "kind": "apple",
+        "locked": false
+      },
+      {
+        "kind": "pear",
+        "locked": false
+      },
+      {
+        "kind": "berry",
+        "locked": false
+      },
+      {
+        "kind": "plum",
+        "locked": false
+      },
+      {
+        "kind": "berry",
+        "locked": false
+      },
+      {
+        "kind": "apple",
+        "locked": false
+      },
+      {
+        "kind": "plum",
+        "locked": false
+      },
+      {
+        "kind": "pear",
+        "locked": false
+      },
+      {
+        "kind": "pear",
+        "locked": false
+      },
+      {
+        "kind": "plum",
+        "locked": true
+      },
+      {
+        "kind": "apple",
+        "locked": false
+      },
+      {
+        "kind": "berry",
+        "locked": true
+      }
+    ],
+    "rules": [
+      {
+        "event": "match",
+        "kind": "berry",
+        "effect": "unlock"
+      }
+    ]
+  },
+  "patch": {
+    "rule": 0,
+    "replacement": {
+      "event": "match",
+      "kind": "apple",
+      "effect": "unlock"
+    },
+    "reason": "The berry triple needs a locked tile. Bind the unlock to the three available apples."
+  },
+  "spec": {
+    "tiles": [
+      {
+        "kind": "apple",
+        "locked": false
+      },
+      {
+        "kind": "pear",
+        "locked": false
+      },
+      {
+        "kind": "berry",
+        "locked": false
+      },
+      {
+        "kind": "plum",
+        "locked": false
+      },
+      {
+        "kind": "berry",
+        "locked": false
+      },
+      {
+        "kind": "apple",
+        "locked": false
+      },
+      {
+        "kind": "plum",
+        "locked": false
+      },
+      {
+        "kind": "pear",
+        "locked": false
+      },
+      {
+        "kind": "pear",
+        "locked": false
+      },
+      {
+        "kind": "plum",
+        "locked": true
+      },
+      {
+        "kind": "apple",
+        "locked": false
+      },
+      {
+        "kind": "berry",
+        "locked": true
+      }
+    ],
+    "rules": [
+      {
+        "event": "match",
+        "kind": "apple",
+        "effect": "unlock"
+      }
+    ]
+  },
+  "before": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "Contract",
+        "status": "pass",
+        "detail": "The board must contain one triple of each of the four tile kinds"
+      },
+      {
+        "name": "Creative intent",
+        "status": "fail",
+        "detail": "Matching apple must trigger unlock exactly"
+      },
+      {
+        "name": "State invariants",
+        "status": "pass",
+        "detail": "Explored transitions preserve tile accounting and lock membership"
+      },
+      {
+        "name": "Rule in play",
+        "status": "fail",
+        "detail": "No reachable witness for unlock"
+      },
+      {
+        "name": "Clear path",
+        "status": "fail",
+        "detail": "No reachable clear path"
+      }
+    ],
+    "solution": [],
+    "states": 1266,
+    "witnesses": {}
+  },
+  "after": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "Contract",
+        "status": "pass",
+        "detail": "The board must contain one triple of each of the four tile kinds"
+      },
+      {
+        "name": "Creative intent",
+        "status": "pass",
+        "detail": "Matching apple must trigger unlock exactly"
+      },
+      {
+        "name": "State invariants",
+        "status": "pass",
+        "detail": "Explored transitions preserve tile accounting and lock membership"
+      },
+      {
+        "name": "Rule in play",
+        "status": "pass",
+        "detail": "Observed unlock in play"
+      },
+      {
+        "name": "Clear path",
+        "status": "pass",
+        "detail": "Board cleared in 12 taps"
+      }
+    ],
+    "solution": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      3,
+      4,
+      11,
+      6,
+      7,
+      8,
+      9
+    ],
+    "states": 1314,
+    "witnesses": {
+      "unlock": [
+        0,
+        5,
+        10
+      ]
+    }
+  }
+}
