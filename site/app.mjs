@@ -19,7 +19,10 @@ const storageKey = 'playable-lab-trials-v1'
 const layout = document.querySelector('.layout')
 const loading = await fetch('./orchard-replay.json')
 const sample = await loading.json()
-if (!live) el('source-label')?.remove()
+if (!live) {
+  el('source-label')?.remove()
+  el('import')?.closest('.file-control')?.setAttribute('hidden', '')
+}
 el('brief').value = sample.brief
 el('criteria').value = sample.criteria
 
@@ -226,7 +229,9 @@ function switchView(next) {
       el('vertex-option').disabled = !enabled
     }).catch(() => {}) : Promise.resolve()
     set('page-title', 'Playable Studio')
-    set('page-deck', 'Turn a creative brief into a playable ad')
+    set('page-deck', selectedSource() === 'vertex'
+      ? 'Turn a creative brief into a playable prototype via Vertex AI'
+      : 'Walk through the five pipeline steps using a saved offline fixture (Orchard Sort)')
     const { spec, concept, image, artwork } = studio
     openGame(spec, concept, image, artwork)
     syncStudio()
@@ -236,7 +241,17 @@ function switchView(next) {
 function syncStudio() {
   const isLive = selectedSource() === 'vertex'
   set('provenance', isLive ? 'Vertex AI · Live requests' : 'Offline fixture · No model calls')
+  set('page-deck', isLive
+    ? 'Turn a creative brief into a playable prototype via Vertex AI'
+    : 'Walk through the five pipeline steps using a saved offline fixture (Orchard Sort)')
   set('generate', isLive ? 'Generate three concepts' : 'Load fixture concepts')
+  el('brief').readOnly = !isLive
+  el('criteria').readOnly = !isLive
+  if (!isLive) {
+    el('brief').value = sample.brief
+    el('criteria').value = sample.criteria
+  }
+  show('fixture-note', !isLive && stage === 'brief')
   const available = { brief: true, concepts: studio.concepts, playable: studio.spec, verification: studio.report, final: studio.report?.passed }
   const orderedStages = Object.keys(stages)
   const activeIndex = orderedStages.indexOf(stage)
@@ -247,7 +262,7 @@ function syncStudio() {
     if (name === stage) button.setAttribute('aria-current', 'step')
     else button.removeAttribute('aria-current')
   }
-  set('studio-heading', stages[stage])
+  set('studio-heading', stage === 'brief' && !isLive ? 'Inspect the sample brief' : stages[stage])
   show('brief-form', stage === 'brief')
   show('concept-stage', stage === 'concepts')
   show('playable-stage', stage === 'playable')

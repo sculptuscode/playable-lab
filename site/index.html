@@ -119,13 +119,9 @@
           <p><strong>Studio and Orchard Sort</strong> are an offline fixture. They walk the same steps with saved data and make no model calls.</p>
         </section>
         <section aria-labelledby="cost-title">
-          <h3 id="cost-title">Measured cost</h3>
-          <dl class="cost">
-            <div><dt>$0.354758</dt><dd>Gross usage at list prices for all 18 metered requests in this project, including the memory pilot</dd></div>
-            <div><dt>$5.239595</dt><dd>Reservations still held for 52 rate-limited (HTTP 429) requests. Not charges.</dd></div>
-            <div><dt>$5.594353 / $10</dt><dd>Counted by the budget guard</dd></div>
-          </dl>
-          <p class="fine">Cloud invoice and credit offsets have not been verified.</p>
+          <h3 id="cost-title">Budget guardrails</h3>
+          <p>Before every Vertex call, a local append-only ledger reserves an upper-bound cost estimate against a hard <strong>$10 experiment cap</strong>, then reconciles returned token modalities while retaining reservations on rate-limited attempts.</p>
+          <p class="fine">Exact metered totals, HTTP 429 reservations, and invoice reconciliation notes are documented in the case study and <code>evidence/cost-summary.json</code>.</p>
         </section>
         <section aria-labelledby="limits-title">
           <h3 id="limits-title">Limits</h3>

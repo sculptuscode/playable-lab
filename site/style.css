@@ -229,3 +229,18 @@ textarea { display: block; width: 100%; resize: vertical; margin-bottom: 12px; }
 .studio-title h2 { margin-bottom: 8px; }
 .source-label { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; font-size: .86rem; color: var(--dim); }
 .source-label select { min-height: 44px; }
+.fixture-note {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #eee9dc;
+  color: var(--dim);
+  font-size: .86rem;
+  line-height: 1.45;
+}
+textarea[readonly] {
+  background: #f2eee3;
+  color: var(--dim);
+  cursor: default;
+}
