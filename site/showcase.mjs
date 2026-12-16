@@ -11,6 +11,18 @@ const sets = document.querySelector('#sets')
 const reset = document.querySelector('#reset-signal')
 const play = document.querySelector('#play')
 const next = document.querySelector('#signal-next')
+function markSection() {
+  const active = location.hash === '#signal' ? 'playable' : 'overview'
+  const skip = document.querySelector('.project-skip')
+  if (skip) skip.hash = active === 'playable' ? 'signal' : 'main'
+  for (const link of document.querySelectorAll('a[data-section]')) {
+    if (link.dataset.section === active) link.setAttribute('aria-current', 'page')
+    else link.removeAttribute('aria-current')
+  }
+}
+window.addEventListener('hashchange', markSection)
+markSection()
+
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 
 function part(kind) {
@@ -109,12 +121,7 @@ function start(spec) {
     status.textContent = 'Beacon dark · Three shutters sealed'
   })
   play.addEventListener('click', event => {
-    event.preventDefault()
-    const rect = signal.getBoundingClientRect()
-    const needsScroll = rect.top < 12 || rect.bottom > window.innerHeight - 12
-    if (needsScroll) {
-      signal.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'center' })
-    }
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     if (state.status === 'playing' && state.tray.length === 0 && state.matches === 0) {
       hinting = true
       render()
@@ -135,6 +142,8 @@ try {
   if (!response.ok) throw new Error('Replay could not load')
   const { spec } = await response.json()
   start(spec)
+  // The asynchronous tile grid changes the scene height after native fragment scrolling.
+  if (location.hash === '#signal') signal.scrollIntoView({ block: 'start' })
 } catch {
   status.textContent = 'Station could not load. Open the recorded run in the case study.'
 }

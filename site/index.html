@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#131b22">
+  <meta name="theme-color" content="#f1f6fb">
   <title>Harbor Signal · Playable Lab</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./showcase.css">
@@ -13,27 +13,31 @@
   <header class="site-header wrap">
     <a class="wordmark" href="./"><span class="mark" aria-hidden="true"></span>Playable Lab</a>
     <nav aria-label="Main navigation">
-      <a href="./" aria-current="page">Harbor Signal</a>
-      <a href="#case">Pipeline</a>
-      <a href="./lab.html?replay">Replay</a>
+      <a href="./" data-section="overview" aria-current="page">Overview</a>
+      <a href="#signal" data-section="playable">Playable</a>
+      <a href="./lab.html?replay&amp;version=before">Replay</a>
       <a href="./lab.html?studio">Studio</a>
     </nav>
   </header>
-  <main class="wrap">
-    <section class="hero" aria-labelledby="showcase-title">
+  <main id="main" class="wrap">
+    <section class="hero" aria-label="Playable Lab">
       <div class="intro">
-        <p class="kicker">Recorded interactive replay</p>
-        <h1 id="showcase-title">From brief<br> to playable</h1>
-        <p class="intro-copy">Playable Lab turns a creative brief into game concepts, builds a playable, and checks that its rules work before the art pass.</p>
+        <p class="kicker">Fig. 2 &nbsp;/&nbsp; Controlled test</p>
+        <h1 id="showcase-title">Verify the rules before generating art</h1>
+        <p class="intro-copy">I made three locked plums the only way to unlock themselves. The verifier searched 248 states without finding a solution.</p>
+        <p class="intro-copy">The model changed one rule. Matching pears released the plums, and the verifier cleared the board in 12 taps. Only then did the pipeline generate the background.</p>
         <div class="intro-actions">
-          <a class="primary" id="play" href="#signal">Play Harbor Signal</a>
-          <a class="quiet-link" href="#case">See the AI pipeline <span aria-hidden="true">↓</span></a>
+          <a class="primary" href="./lab.html?replay&amp;version=before">Replay the fault →</a>
+          <a class="quiet-link" id="play" href="#signal">Play Harbor Signal</a>
         </div>
-        <ul class="routes" aria-label="Three ways to explore">
-          <li><a href="#signal">Harbor Signal</a><span>Play the recorded board, restyled for this portfolio</span></li>
-          <li><a href="./lab.html?replay">Replay</a><span>The real Vertex AI run: planted fault, repair, passing checks</span></li>
-          <li><a href="./lab.html?studio">Studio</a><span>Offline walkthrough of the same steps with a saved sample</span></li>
-        </ul>
+        <a class="quiet-link" href="#case">Inspect the pipeline ↓</a>
+      </div>
+      <div class="play-intro">
+        <p class="kicker">Fig. 2 &nbsp;/&nbsp; Playable</p>
+        <h1>Harbor Signal</h1>
+        <p class="intro-copy">Light the beacon by matching three amber lenses. That opens the shutters so you can finish the board.</p>
+        <p class="intro-copy">This is the repaired Lantern Wax Seal board. Lenses take the place of pears and shutters replace plums. I created the lighthouse scene separately.</p>
+        <a class="primary" href="./lab.html?replay">Inspect the verified repair →</a>
       </div>
 
       <div class="stage-col">
@@ -62,20 +66,22 @@
           <a class="signal-next" id="signal-next" href="./lab.html?replay&amp;version=before" hidden>See how the verifier caught the broken version of this board <span aria-hidden="true">→</span></a>
           <noscript><p>Enable JavaScript to play. The recorded run is available from the case study.</p></noscript>
         </section>
-        <p class="hero-credit">Same board and rule as the recorded Lantern Wax Seal run: amber lenses are its pears, sealed shutters its sealed plums · Scene, names and interaction authored for this portfolio</p>
+        <p class="hero-credit">Harbor Signal uses the verified board with a separately authored lighthouse scene.</p>
       </div>
     </section>
 
     <section id="case" class="case-study" aria-labelledby="case-title">
       <div class="case-head">
         <div>
-          <p class="kicker">The recorded Vertex run behind the board</p>
-          <h2 id="case-title">Make the mechanic work first</h2>
+          <p class="kicker">Recorded Vertex AI run</p>
+          <h2 id="case-title">How the pipeline works</h2>
         </div>
-        <a class="quiet-link" href="./lab.html?replay">Open the Lantern Wax Seal replay <span aria-hidden="true">→</span></a>
+        <a class="quiet-link" href="./lab.html?replay">Inspect the verified repair <span aria-hidden="true">→</span></a>
       </div>
-      <p class="case-lede">One night-market brief went through this chain on Vertex AI. Each step is labelled with where it came from. The replay holds the inputs, checks, receipts and artwork, and plays offline.</p>
+      <p class="case-lede">The replay includes the brief, checks, receipts and artwork. You can also <a href="./lab.html?studio">try the offline Studio walkthrough</a> with a saved sample.</p>
 
+      <details>
+        <summary>Seven steps from concept to cost control</summary>
       <ol class="chain">
         <li>
           <p class="source real">Vertex · recorded</p>
@@ -138,6 +144,7 @@
           <p>A small memory pilot was inconclusive. It planned nine held-out runs: three briefs, each with memory off, memory on and full context. Six completed and all six passed the mechanical checks. Memory off 3/3, memory on 2/3, full context 1/3. Three runs hit HTTP 429, and no brief completed all three conditions. The completed pairs show no mechanical gain. Memory off already passed every case, so this metric has a ceiling. No independent human creative rating was done.</p>
         </section>
       </div>
+      </details>
     </section>
   </main>
 </body>

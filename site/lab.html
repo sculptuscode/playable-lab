@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#131b22">
+  <meta name="theme-color" content="#f1f6fb">
   <title>Playable Lab</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./style.css">
@@ -15,21 +15,23 @@
     <div class="top-inner">
       <a class="brand" href="./" aria-label="Playable Lab home"><span class="brand-mark" aria-hidden="true"></span>Playable Lab</a>
       <nav aria-label="Workspace">
-        <a class="nav-link" href="./">Harbor Signal</a>
-        <a class="nav-link" href="./#case">Pipeline</a>
-        <button id="replay-tab" class="nav-button" type="button">Replay</button>
-        <button id="studio-tab" class="nav-button" type="button">Studio</button>
+        <a class="nav-link" href="./">Overview</a>
+        <a class="nav-link" href="./#signal">Playable</a>
+        <a class="nav-link" href="?replay&amp;version=before" aria-current="page">Verification &amp; Replay</a>
       </nav>
     </div>
   </header>
-  <main>
+  <main id="main">
     <section class="intro" aria-labelledby="page-title">
       <div>
         <p id="page-context" class="eyebrow" hidden>Recorded prototype</p>
         <h1 id="page-title">Playable Lab</h1>
         <p id="page-deck"></p>
       </div>
-      <p id="provenance" class="provenance"></p>
+      <div>
+        <p id="provenance" class="provenance"></p>
+        <button id="replay-tab" type="button" hidden>← Return to replay</button>
+      </div>
     </section>
 
     <nav id="workflow" class="workflow" aria-label="Production steps">
@@ -42,11 +44,11 @@
 
     <div id="replay-bar" class="replay-bar" hidden>
       <div id="versions" class="segmented" role="group" aria-label="Prototype version">
-        <button id="before" type="button" aria-pressed="false">Before repair <span class="version-hint">planted fault</span></button>
-        <button id="after" type="button" aria-pressed="true">Validated build <span class="version-hint">repaired</span></button>
+        <button id="before" type="button" aria-pressed="false">Controlled fault <span class="version-hint">Before repair</span></button>
+        <button id="after" type="button" aria-pressed="true">Verified repair <span class="version-hint">After checks</span></button>
       </div>
-      <label id="saved-run-label" class="mode-label" hidden>Recorded example
-        <select id="saved-run"><option value="live">Lantern Wax Seal · Vertex AI run</option><option value="fixture">Orchard Sort · offline sample</option></select>
+      <label id="saved-run-label" class="mode-label" hidden>Example
+        <select id="saved-run"><option value="live">Lantern Wax Seal</option><option value="fixture">Orchard Sort</option></select>
       </label>
     </div>
 
@@ -67,19 +69,17 @@
       </section>
 
       <section id="replay-panel" class="panel" aria-labelledby="case-title" hidden>
-        <div class="panel-title replay-heading">
-          <p class="eyebrow">Case notes</p>
-        </div>
         <h2 id="case-title">Why the crate stayed shut</h2>
         <p id="case-summary"></p>
         <p id="version-note" class="version-note"></p>
+        <a id="harbor-link" href="./#signal" hidden>Play Harbor Signal →</a>
         <details class="case-brief" id="case-validation" open><summary id="case-validation-title">Verification results</summary><div id="case-checks"></div></details>
         <details class="case-brief">
-          <summary>Brief and competing concepts</summary>
+          <summary>Brief, concepts and generation trace</summary>
           <div id="case-context"></div>
         </details>
         <div class="actions">
-          <button id="open-studio" class="primary">Open Studio walkthrough</button>
+          <button id="open-studio" class="secondary">Open Studio walkthrough</button>
           <label class="file-control">Import replay<input id="import" type="file" accept=".json,application/json"></label>
         </div>
       </section>

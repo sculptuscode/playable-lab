@@ -156,17 +156,22 @@ function presentReplay() {
   const { concept, initial, before, after, patch, spec, image, artwork } = replay
   const original = currentVersion === 'before' && before
   const recordedVertex = replay.source === 'vertex'
-  set('page-context', 'Replay')
+  set('page-context', replay === recorded ? 'Fig. 2  /  Locked plums' : 'Verification & Replay')
   set('page-title', concept.title)
-  set('page-deck', concept.pitch)
+  set('page-deck', '')
   set('provenance', recordedVertex ? 'Vertex AI run · Offline replay' : 'Offline sample · No model calls')
-  set('case-title', replay === sample ? 'Why the crate stayed shut' : 'Generation and validation')
   const planted = replay.failureOrigin === 'controlled regression'
-  set('case-summary', !before
-    ? 'Play the final board and inspect the recorded production run.'
-    : recordedVertex
-      ? `A recorded Vertex AI run. The model wrote the concept and the board rules; ${planted ? 'we then planted one rule fault to test whether the verifier catches it and the model repairs it' : 'the verifier then checked and repaired the board'}. Compare the two builds below. Harbor Signal on the Playable Lab home page restyles this board.`
-      : 'An offline sample that walks the same verify-and-repair loop with saved data and no model calls. Compare the two builds below.')
+  const lantern = replay === recorded
+  set('case-title', lantern
+    ? (original ? 'Three locked plums, no way out' : 'Pears release the plums')
+    : replay === sample ? 'Why the crate stayed shut' : 'Generation and validation')
+  set('case-summary', lantern
+    ? (original
+      ? 'I changed the unlock rule to require a match of the three plums it keeps locked. The verifier found no way to clear the board.'
+      : 'The model called the verifier and patched one rule. Only after the board passed verification did the pipeline generate and review the artwork. Harbor Signal uses this repaired board with a different scene.')
+    : recordedVertex ? 'Inspect the recorded production run and its checks.'
+      : 'An offline sample of the same verification and repair steps.')
+  show('harbor-link', lantern && !original)
   const failed = before?.checks.filter(check => check.status !== 'pass').map(check => check.name) ?? []
   const faultKind = patch && initial?.rules?.[patch.rule]?.kind
   const fixedKind = patch?.replacement?.kind
@@ -177,10 +182,15 @@ function presentReplay() {
     const cause = faultKind
       ? ` The rule waits for ${plural[faultKind]} instead of ${plural[concept.trigger]}, so matching ${plural[concept.trigger]} will not ${effects[concept.behavior]}.`
       : ''
-    note.append(make('strong', planted ? 'Deliberately broken.' : 'Broken on purpose.'),
+    if (lantern) note.append(make('strong', 'Controlled fault. '), 'The verifier flagged ' + failed.join(', ') + '.')
+    else note.append(make('strong', planted ? 'Deliberately broken.' : 'Broken on purpose.'),
       `${planted ? ' A fault was planted in the generated rule to test the repair.' : ' The saved sample starts with a faulty rule.'}${cause}`,
       failed.length ? ` The verifier caught it: ${failed.join(', ')} fail.` : '')
-    if (patch?.reason) note.append(make('span', `Recorded repair rationale: “${patch.reason}”`, 'rationale'))
+    if (patch?.reason) {
+      const reason = make('details')
+      reason.append(make('summary', 'Recorded repair rationale'), make('p', patch.reason))
+      note.append(reason)
+    }
   } else if (before) {
     const solved = after?.solution?.length ? ` and the board clears in ${after.solution.length} taps` : ''
     const change = faultKind && fixedKind ? ` One rule changed (${plural[faultKind]} → ${plural[fixedKind]}).` : ''
@@ -258,10 +268,7 @@ function switchView(next, { push = false } = {}) {
   show('workflow', view === 'studio')
   show('page-context', view === 'replay')
   layout.classList.toggle('studio', view === 'studio')
-  for (const name of ['studio', 'replay']) {
-    if (view === name) el(`${name}-tab`).setAttribute('aria-current', 'page')
-    else el(`${name}-tab`).removeAttribute('aria-current')
-  }
+  show('replay-tab', view === 'studio')
   if (view === 'replay') {
     revealedStage = null
     layout.classList.remove('single', 'final-stage')
@@ -283,7 +290,12 @@ function switchView(next, { push = false } = {}) {
     openGame(spec, concept, image, artwork)
     syncStudio()
   }
-  if (push) writeLocation(true)
+  if (push) {
+    writeLocation(true)
+    window.scrollTo(0, 0)
+    el('page-title').tabIndex = -1
+    el('page-title').focus({ preventScroll: true })
+  }
 }
 
 function updateWorkflowFade() {
@@ -605,17 +617,17 @@ el('saved-run').addEventListener('change', async () => {
   replay = chosenReplay()
   currentVersion = 'after'
   presentReplay()
-  writeLocation(false)
+  writeLocation(true)
 })
 // Pressing the active tab or version again keeps the current board and its progress.
-for (const name of ['replay', 'studio']) el(`${name}-tab`).addEventListener('click', () => switchView(name, { push: true }))
+el('replay-tab').addEventListener('click', () => switchView('replay', { push: true }))
 el('open-studio').addEventListener('click', () => switchView('studio', { push: true }))
 for (const version of ['before', 'after']) {
   el(version).addEventListener('click', () => {
     if (version === currentVersion) return
     currentVersion = version
     presentReplay()
-    writeLocation(false)
+    writeLocation(true)
   })
 }
 
