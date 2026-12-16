@@ -23,8 +23,8 @@ python3 -m http.server -d site 8000
 
 Open http://localhost:8000. All paths are relative, so `site/` also works when hosted under a sub-path.
 
-- `index.html` is **Harbor Signal**. Match three amber lenses to light the beacon and release the sealed shutters, then clear the remaining sets.
-- `lab.html?replay` is the recorded **Lantern Wax Seal** run. Switch between *Before repair* and *Validated build*, inspect the checks, the brief, the three competing concepts and the generation trace.
+- `index.html` is the overview with the playable **Harbor Signal** board. Match three amber lenses to light the beacon and release the sealed shutters, then clear the remaining sets.
+- `lab.html?replay` is the recorded **Lantern Wax Seal** run. Switch between *Controlled fault* and *Verified repair*, inspect the checks, the brief, the three competing concepts and the generation trace.
 - `lab.html?studio` is the **offline Studio**. It walks Brief → Concepts → Playable → Verification → Final with saved fixture data (Orchard Sort).
 
 ![Lantern Wax Seal replay](docs/replay.png)
