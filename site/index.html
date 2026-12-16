@@ -13,6 +13,7 @@
   <header class="site-header wrap">
     <a class="wordmark" href="./"><span class="mark" aria-hidden="true"></span>Playable Lab</a>
     <nav aria-label="Main navigation">
+      <a href="./" aria-current="page">Harbor Signal</a>
       <a href="#case">Pipeline</a>
       <a href="./lab.html?replay">Replay</a>
       <a href="./lab.html?studio">Studio</a>
@@ -21,40 +22,48 @@
   <main class="wrap">
     <section class="hero" aria-labelledby="showcase-title">
       <div class="intro">
-        <p class="kicker">Applied AI for playable ads</p>
+        <p class="kicker">Creative prototyping with AI</p>
         <h1 id="showcase-title">From brief<br> to playable</h1>
         <p class="intro-copy">Playable Lab turns a creative brief into game concepts, builds a playable, and checks that its rules work before the art pass.</p>
         <div class="intro-actions">
           <a class="primary" id="play" href="#signal">Play Harbor Signal</a>
           <a class="quiet-link" href="#case">See the AI pipeline <span aria-hidden="true">↓</span></a>
         </div>
+        <ul class="routes" aria-label="Three ways to explore">
+          <li><a href="#signal">Harbor Signal</a><span>Play the recorded board, restyled for this portfolio</span></li>
+          <li><a href="./lab.html?replay">Replay</a><span>The real Vertex AI run: planted fault, repair, passing checks</span></li>
+          <li><a href="./lab.html?studio">Studio</a><span>Offline walkthrough of the same steps with a saved sample</span></li>
+        </ul>
       </div>
 
-      <section class="signal" id="signal" aria-labelledby="signal-title" tabindex="-1">
-        <div class="scene" aria-hidden="true">
-          <div class="scene-frame">
-            <img src="./harbor-signal.webp" width="1500" height="1000" alt="" fetchpriority="high">
-            <span class="signal-beam"></span>
-            <span class="aperture"></span>
+      <div class="stage-col">
+        <section class="signal" id="signal" aria-labelledby="signal-title" tabindex="-1">
+          <div class="scene" aria-hidden="true">
+            <div class="scene-frame">
+              <img src="./harbor-signal.webp" width="1500" height="1000" alt="" fetchpriority="high">
+              <span class="signal-beam"></span>
+              <span class="aperture"></span>
+            </div>
           </div>
-        </div>
-        <div class="console">
-          <div class="game-title">
-            <h2 id="signal-title">Harbor Signal</h2>
-            <button id="reset-signal" type="button" disabled>Reset</button>
+          <div class="console">
+            <div class="game-title">
+              <h2 id="signal-title">Harbor Signal</h2>
+              <button id="reset-signal" type="button" disabled>Reset</button>
+            </div>
+            <p class="instructions">Match three of a kind. Three amber lenses light the beacon.</p>
+            <div class="board" id="signal-board" role="group" aria-label="Signal parts"></div>
+            <div class="tray-line"><span>Workbench</span><span id="sets">0 / 4 sets</span></div>
+            <div class="tray" id="signal-tray" role="group" aria-label="Workbench slots"></div>
           </div>
-          <p class="instructions">Match three of a kind. Three amber lenses light the beacon.</p>
-          <div class="board" id="signal-board" role="group" aria-label="Signal parts"></div>
-          <div class="tray-line"><span>Workbench</span><span id="sets">0 / 4 sets</span></div>
-          <div class="tray" id="signal-tray" role="group" aria-label="Workbench slots"></div>
-        </div>
-        <div class="signal-status">
-          <span class="status-light" aria-hidden="true"></span>
-          <p id="signal-status" role="status">Loading the signal station</p>
-        </div>
-        <noscript><p>Enable JavaScript to play. The recorded run is available from the case study.</p></noscript>
-      </section>
-      <p class="hero-credit">Board and rule from a recorded Vertex run · Scene, names and interaction authored for this portfolio</p>
+          <div class="signal-status">
+            <span class="status-light" aria-hidden="true"></span>
+            <p id="signal-status" role="status">Loading the signal station</p>
+          </div>
+          <a class="signal-next" id="signal-next" href="./lab.html?replay&amp;version=before" hidden>See how the verifier caught the broken version of this board <span aria-hidden="true">→</span></a>
+          <noscript><p>Enable JavaScript to play. The recorded run is available from the case study.</p></noscript>
+        </section>
+        <p class="hero-credit">Same board and rule as the recorded Lantern Wax Seal run: amber lenses are its pears, sealed shutters its sealed plums · Scene, names and interaction authored for this portfolio</p>
+      </div>
     </section>
 
     <section id="case" class="case-study" aria-labelledby="case-title">
@@ -116,7 +125,7 @@
         <section aria-labelledby="authored-title">
           <h3 id="authored-title">What is authored</h3>
           <p><strong>Harbor Signal</strong> plays the recorded board and rule. Its maritime names, lighthouse scene (built-in ImageGen), interface and motion were made separately for this portfolio. They are not output of the pipeline.</p>
-          <p><strong>Studio and Orchard Sort</strong> are an offline fixture. They walk the same steps with saved data and make no model calls.</p>
+          <p><strong>Studio and Orchard Sort</strong> are an offline walkthrough. They step through the same pipeline with saved data and make no model calls.</p>
         </section>
         <section aria-labelledby="cost-title">
           <h3 id="cost-title">Budget guardrails</h3>

@@ -3,38 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f3eb">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#f6f3eb">
+  <meta name="theme-color" content="#131b22">
   <title>Playable Lab</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
+  <noscript><style>body[data-view="booting"] main { visibility: visible; }</style></noscript>
 </head>
-<body>
+<body data-view="booting">
   <header class="top">
-    <a class="brand" href="./" aria-label="Playable Lab home"><span class="brand-mark" aria-hidden="true"></span>Playable Lab</a>
-    <nav aria-label="Workspace">
-      <button id="replay-tab" class="nav-button">Replay</button>
-      <button id="studio-tab" class="nav-button" aria-current="page">Studio</button>
-    </nav>
+    <div class="top-inner">
+      <a class="brand" href="./" aria-label="Playable Lab home"><span class="brand-mark" aria-hidden="true"></span>Playable Lab</a>
+      <nav aria-label="Workspace">
+        <a class="nav-link" href="./">Harbor Signal</a>
+        <a class="nav-link" href="./#case">Pipeline</a>
+        <button id="replay-tab" class="nav-button" type="button">Replay</button>
+        <button id="studio-tab" class="nav-button" type="button">Studio</button>
+      </nav>
+    </div>
   </header>
   <main>
     <section class="intro" aria-labelledby="page-title">
       <div>
         <p id="page-context" class="eyebrow" hidden>Recorded prototype</p>
-        <h1 id="page-title">Playable Studio</h1>
-        <p id="page-deck">Walk through the five pipeline steps using a saved offline fixture</p>
+        <h1 id="page-title">Playable Lab</h1>
+        <p id="page-deck"></p>
       </div>
-      <p id="provenance" class="provenance">Offline fixture <span>·</span> No model calls</p>
+      <p id="provenance" class="provenance"></p>
     </section>
 
     <nav id="workflow" class="workflow" aria-label="Production steps">
-      <button id="step-brief" aria-current="step">Brief</button>
-      <button id="step-concepts" disabled>Concepts</button>
-      <button id="step-playable" disabled>Playable</button>
-      <button id="step-verification" disabled>Verification</button>
-      <button id="step-final" disabled>Final</button>
+      <button id="step-brief" type="button" aria-current="step"><span class="step-num" aria-hidden="true">1</span>Brief</button>
+      <button id="step-concepts" type="button" disabled><span class="step-num" aria-hidden="true">2</span>Concepts</button>
+      <button id="step-playable" type="button" disabled><span class="step-num" aria-hidden="true">3</span>Playable</button>
+      <button id="step-verification" type="button" disabled><span class="step-num" aria-hidden="true">4</span>Verification</button>
+      <button id="step-final" type="button" disabled><span class="step-num" aria-hidden="true">5</span>Final</button>
     </nav>
+
+    <div id="replay-bar" class="replay-bar" hidden>
+      <div id="versions" class="segmented" role="group" aria-label="Prototype version">
+        <button id="before" type="button" aria-pressed="false">Before repair <span class="version-hint">planted fault</span></button>
+        <button id="after" type="button" aria-pressed="true">Validated build <span class="version-hint">repaired</span></button>
+      </div>
+      <label id="saved-run-label" class="mode-label" hidden>Recorded example
+        <select id="saved-run"><option value="live">Lantern Wax Seal · Vertex AI run</option><option value="fixture">Orchard Sort · offline sample</option></select>
+      </label>
+    </div>
 
     <div class="layout studio single">
       <section id="game-column" class="game-column" hidden aria-label="Playable preview">
@@ -55,23 +69,17 @@
       <section id="replay-panel" class="panel" aria-labelledby="case-title" hidden>
         <div class="panel-title replay-heading">
           <p class="eyebrow">Case notes</p>
-          <label id="saved-run-label" class="mode-label" hidden>Saved run
-            <select id="saved-run"><option value="live">Lantern Wax Seal</option><option value="fixture">Orchard Sort fixture</option></select>
-          </label>
         </div>
         <h2 id="case-title">Why the crate stayed shut</h2>
         <p id="case-summary"></p>
-        <div id="versions" class="segmented" role="group" aria-label="Prototype version">
-          <button id="before" aria-pressed="false">Before repair</button>
-          <button id="after" aria-pressed="true">Validated build</button>
-        </div>
-        <details class="case-brief" id="case-validation"><summary>Verification results</summary><div id="case-checks"></div></details>
+        <p id="version-note" class="version-note"></p>
+        <details class="case-brief" id="case-validation" open><summary id="case-validation-title">Verification results</summary><div id="case-checks"></div></details>
         <details class="case-brief">
           <summary>Brief and competing concepts</summary>
           <div id="case-context"></div>
         </details>
         <div class="actions">
-          <button id="open-studio" class="primary">Open Studio</button>
+          <button id="open-studio" class="primary">Open Studio walkthrough</button>
           <label class="file-control">Import replay<input id="import" type="file" accept=".json,application/json"></label>
         </div>
       </section>
@@ -81,16 +89,22 @@
           <h2 id="studio-heading" tabindex="-1">Inspect the sample brief</h2>
         </div>
         <form id="brief-form">
-          <p id="fixture-note" class="fixture-note">Offline walkthrough: the sample brief and criteria below are fixed to the saved Orchard Sort fixture so you can inspect Concepts, Playable, Verification, Repair, and Final without live model calls.</p>
-          <label for="brief">Brief</label>
-          <textarea id="brief" required maxlength="1200" rows="3"></textarea>
-          <label for="criteria">Creative criteria</label>
-          <textarea id="criteria" required maxlength="800" rows="3"></textarea>
-          <button class="primary" type="submit" id="generate">Load fixture concepts</button>
+          <p id="fixture-note" class="fixture-note">Offline walkthrough with a saved sample (Orchard Sort). The brief and criteria are fixed, so you can step through Concepts, Playable, Verification, repair and Final without model calls.</p>
+          <div class="brief-fields">
+            <div class="field">
+              <label for="brief">Brief</label>
+              <textarea id="brief" required maxlength="1200" rows="3"></textarea>
+            </div>
+            <div class="field">
+              <label for="criteria">Creative criteria</label>
+              <textarea id="criteria" required maxlength="800" rows="3"></textarea>
+            </div>
+          </div>
+          <button class="primary" type="submit" id="generate">Load sample concepts</button>
         </form>
         <p id="studio-status" class="feedback" role="status"></p>
         <section id="concept-stage" hidden>
-          <p class="stage-help">Choose a concept to build its playable board.</p>
+          <p class="stage-help">Each concept builds its own playable board.</p>
           <div id="concepts" class="concepts"></div>
         </section>
         <section id="playable-stage" hidden>
@@ -111,7 +125,7 @@
             <input type="file" id="reference" accept="image/png,image/jpeg,image/webp">
           </label>
           <p id="art-review" class="feedback" hidden></p>
-          <button id="apply-art" class="primary">Apply fixture artwork</button>
+          <button id="apply-art" class="primary">Apply sample artwork</button>
           <button id="save-replay" class="primary" hidden>Download replay</button>
         </section>
         <details id="notes-stage" hidden>

@@ -1,6 +1,7 @@
 import { actions, createState, step } from './engine.mjs'
 
 const names = { apple: 'Copper coil', pear: 'Amber lens', berry: 'Silver prism', plum: 'Blue shutter' }
+const plural = { apple: 'copper coils', pear: 'amber lenses', berry: 'silver prisms', plum: 'blue shutters' }
 const finishes = { apple: 'coil', pear: 'lens', berry: 'prism', plum: 'shutter' }
 const signal = document.querySelector('#signal')
 const board = document.querySelector('#signal-board')
@@ -9,6 +10,8 @@ const status = document.querySelector('#signal-status')
 const sets = document.querySelector('#sets')
 const reset = document.querySelector('#reset-signal')
 const play = document.querySelector('#play')
+const next = document.querySelector('#signal-next')
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 
 function part(kind) {
   const shape = document.createElement('span')
@@ -35,11 +38,27 @@ function start(spec) {
     return slot
   })
 
+  // The Play button marks the trigger tiles until the first pick and briefly spotlights the board on every click.
+  let hinting = false
+  let cueTimer = 0
+  const trigger = spec.rules[0]?.kind
+
+  function pulseSignal() {
+    clearTimeout(cueTimer)
+    delete signal.dataset.cue
+    void signal.offsetWidth
+    signal.dataset.cue = 'active'
+    cueTimer = setTimeout(() => {
+      delete signal.dataset.cue
+    }, reducedMotion.matches ? 900 : 1050)
+  }
+
   function render() {
     const available = new Set(actions(state).map(action => action.id))
     for (const [index, tile] of tiles.entries()) {
       const kind = spec.tiles[index].kind
       const sealed = state.locked.includes(index)
+      tile.dataset.hint = String(hinting && kind === trigger && available.has(index))
       tile.dataset.sealed = String(sealed)
       tile.dataset.empty = String(!state.board.includes(index))
       tile.disabled = !available.has(index)
@@ -54,6 +73,7 @@ function start(spec) {
     }
     signal.dataset.lit = String(state.locked.length === 0)
     signal.dataset.won = String(state.status === 'won')
+    next.hidden = state.status !== 'won'
     sets.textContent = `${state.matches} / 4 sets`
   }
 
@@ -69,6 +89,7 @@ function start(spec) {
     const result = step(spec, state, { type: 'pick', id: index })
     if (!result.events.length) return
     state = result.state
+    hinting = false
     render()
     status.textContent = feedback(result.events)
     if (moveFocus) focusTile(index)
@@ -83,12 +104,26 @@ function start(spec) {
 
   reset.addEventListener('click', () => {
     state = createState(spec)
+    hinting = false
     render()
     status.textContent = 'Beacon dark · Three shutters sealed'
   })
   play.addEventListener('click', event => {
     event.preventDefault()
-    focusTile()
+    const rect = signal.getBoundingClientRect()
+    const needsScroll = rect.top < 12 || rect.bottom > window.innerHeight - 12
+    if (needsScroll) {
+      signal.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'center' })
+    }
+    if (state.status === 'playing' && state.tray.length === 0 && state.matches === 0) {
+      hinting = true
+      render()
+      status.textContent = `Your move · Tap the three glowing ${plural[trigger]} to light the beacon`
+    }
+    pulseSignal()
+    const target = signal.querySelector('.signal-tile[data-hint="true"]')
+    if (target) target.focus({ preventScroll: true })
+    else focusTile()
   })
   reset.disabled = false
   render()

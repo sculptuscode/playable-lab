@@ -17,6 +17,9 @@ const names = { apple: 'Apple', pear: 'Pear', berry: 'Berry', plum: 'Plum' }
 const plural = { apple: 'apples', pear: 'pears', berry: 'berries', plum: 'plums' }
 const storageKey = 'playable-lab-trials-v1'
 const layout = document.querySelector('.layout')
+// Both recordings start loading at once, so a direct Replay link renders the right run first.
+let recorded = null
+const recordedRun = fetch('./night-market-replay.json').then(async response => response.ok ? response.json() : null).catch(() => null)
 const loading = await fetch('./orchard-replay.json')
 const sample = await loading.json()
 if (!live) {
@@ -27,11 +30,11 @@ el('brief').value = sample.brief
 el('criteria').value = sample.criteria
 
 let replay = sample
-let recordedRun
 let importedRun = false
 let studio = { source: 'fixture' }
-let view = 'studio'
+let view = null
 let stage = 'brief'
+let revealedStage = null
 const stages = { brief: 'Write the brief', concepts: 'Choose a concept', playable: 'Try the playable', verification: 'Verify the mechanic', final: 'Finish the playable' }
 let currentVersion = 'after'
 let displayed
@@ -104,6 +107,10 @@ function renderGame(focusNext = false) {
   if (focusNext) (board.querySelector('button:enabled') || el('reset')).focus({ preventScroll: true })
 }
 
+const effects = {
+  unlock: 'open the crate', rescue: 'return the oldest stray tile', cascade: 'open the crate and return a stray tile',
+}
+
 function openGame(spec, concept, image, artwork) {
   displayed = spec && { spec, concept }
   playState = spec ? createState(spec) : null
@@ -115,9 +122,7 @@ function openGame(spec, concept, image, artwork) {
   set('game-title', concept.title === 'Orchard Sort' ? 'The harvest crate' : concept.title)
   show('game-title', view !== 'replay' || concept.title === 'Orchard Sort')
   const trigger = plural[concept.trigger]
-  const effect = {
-    unlock: 'open the crate', rescue: 'return the oldest stray tile', cascade: 'open the crate and return a stray tile',
-  }[concept.behavior]
+  const effect = effects[concept.behavior]
   set('instructions', `Tap three of a kind to clear a set. Match ${trigger} to ${effect}.`)
   set('game-status', 'Keep a free tray slot for your next pick')
   el('game').classList.toggle('prototype', !artwork || artwork === 'Initial prototype')
@@ -150,37 +155,53 @@ el('reset').addEventListener('click', () => {
 function presentReplay() {
   const { concept, initial, before, after, patch, spec, image, artwork } = replay
   const original = currentVersion === 'before' && before
-  set('page-context', 'Recorded prototype')
+  const recordedVertex = replay.source === 'vertex'
+  set('page-context', 'Replay')
   set('page-title', concept.title)
   set('page-deck', concept.pitch)
-  set('provenance', replay.source === 'vertex' ? 'Vertex AI run · Offline replay' : 'Offline fixture · No model calls')
+  set('provenance', recordedVertex ? 'Vertex AI run · Offline replay' : 'Offline sample · No model calls')
   set('case-title', replay === sample ? 'Why the crate stayed shut' : 'Generation and validation')
-  const note = replay.failureOrigin === 'controlled regression'
-    ? 'A controlled fault was inserted into the generated rule to exercise the repair.'
-    : ''
-  const failed = before?.checks.filter(check => check.status !== 'pass').map(check => check.name) ?? []
-  const previousKind = patch && initial?.rules?.[patch.rule]?.kind
-  const change = previousKind && patch.replacement?.kind
-    ? `The repair replaced one rule: the trigger moved from ${plural[previousKind]} to ${plural[patch.replacement.kind]}.`
-    : ''
-  const solved = after?.solution?.length ? `, and the board clears in ${after.solution.length} taps` : ''
+  const planted = replay.failureOrigin === 'controlled regression'
   set('case-summary', !before
     ? 'Play the final board and inspect the recorded production run.'
-    : original
-      ? ['Before repair.', note, failed.length ? `Failed checks: ${failed.join(', ')}.` : '', patch?.reason ? `Recorded repair rationale: “${patch.reason}”` : ''].filter(Boolean).join(' ')
-      : [`Validated build. All ${after.checks.length} checks pass${solved}.`, change, 'The earlier failure is kept under Before repair.'].filter(Boolean).join(' '))
+    : recordedVertex
+      ? `A recorded Vertex AI run. The model wrote the concept and the board rules; ${planted ? 'we then planted one rule fault to test whether the verifier catches it and the model repairs it' : 'the verifier then checked and repaired the board'}. Compare the two builds below. Harbor Signal on the Playable Lab home page restyles this board.`
+      : 'An offline sample that walks the same verify-and-repair loop with saved data and no model calls. Compare the two builds below.')
+  const failed = before?.checks.filter(check => check.status !== 'pass').map(check => check.name) ?? []
+  const faultKind = patch && initial?.rules?.[patch.rule]?.kind
+  const fixedKind = patch?.replacement?.kind
+  const note = el('version-note')
+  note.replaceChildren()
+  note.classList.toggle('broken', Boolean(original))
+  if (original) {
+    const cause = faultKind
+      ? ` The rule waits for ${plural[faultKind]} instead of ${plural[concept.trigger]}, so matching ${plural[concept.trigger]} will not ${effects[concept.behavior]}.`
+      : ''
+    note.append(make('strong', planted ? 'Deliberately broken.' : 'Broken on purpose.'),
+      `${planted ? ' A fault was planted in the generated rule to test the repair.' : ' The saved sample starts with a faulty rule.'}${cause}`,
+      failed.length ? ` The verifier caught it: ${failed.join(', ')} fail.` : '')
+    if (patch?.reason) note.append(make('span', `Recorded repair rationale: “${patch.reason}”`, 'rationale'))
+  } else if (before) {
+    const solved = after?.solution?.length ? ` and the board clears in ${after.solution.length} taps` : ''
+    const change = faultKind && fixedKind ? ` One rule changed (${plural[faultKind]} → ${plural[fixedKind]}).` : ''
+    note.append(make('strong', 'Repaired and validated.'), `${change} All ${after.checks.length} checks pass${solved}.`)
+  }
+  show('version-note', Boolean(before))
   show('versions', Boolean(before))
   el('before').setAttribute('aria-pressed', String(Boolean(original)))
   el('after').setAttribute('aria-pressed', String(!original))
   const evidence = original || after
+  const passing = evidence.checks.filter(check => check.status === 'pass').length
+  set('case-validation-title', before
+    ? `Verification results · ${original ? 'Before repair' : 'Validated build'}: ${passing} of ${evidence.checks.length} pass`
+    : 'Verification results')
   el('case-checks').replaceChildren(summary(evidence))
-  el('case-validation').open = Boolean(original)
   const caseContext = el('case-context')
   caseContext.replaceChildren(make('p', replay.brief), make('p', replay.criteria))
   for (const option of replay.concepts ?? [concept]) {
     caseContext.append(make('p', `${option.title} — ${option.pitch}`))
   }
-  if (replay.source === 'vertex') {
+  if (recordedVertex) {
     caseContext.append(make('p', 'The tray starts empty. To set up a rescue, pick a stray fruit before completing the trigger match.'))
   }
   if (replay.run?.length) {
@@ -198,12 +219,41 @@ function presentReplay() {
   }
   if (replay.referenceEvidence?.review?.summary) caseContext.append(make('p', replay.referenceEvidence.review.summary))
   openGame(original ? initial : spec, concept, original ? null : image, original ? 'Initial prototype' : artwork)
+  if (original && faultKind) {
+    set('instructions', `Intended rule: match ${plural[concept.trigger]} to ${effects[concept.behavior]}. In this broken build the rule waits for ${plural[faultKind]}, so that never happens.`)
+  }
 }
 
-function switchView(next) {
-  if (busy) return
+// The page URL mirrors the view (?replay or ?studio) plus the replay version and example,
+// so refresh, sharing and Back/Forward land where the visitor was.
+function readLocation() {
+  const params = new URLSearchParams(location.search)
+  return {
+    view: params.has('replay') ? 'replay' : 'studio',
+    version: params.get('version') === 'before' ? 'before' : 'after',
+    run: params.get('run') === 'orchard' ? 'fixture' : 'live',
+  }
+}
+
+function writeLocation(push) {
+  const query = view === 'replay'
+    ? ['replay', currentVersion === 'before' && 'version=before', !importedRun && el('saved-run').value === 'fixture' && 'run=orchard'].filter(Boolean).join('&')
+    : 'studio'
+  const url = `${location.pathname}?${query}`
+  if (url === location.pathname + location.search) return
+  history[push ? 'pushState' : 'replaceState'](null, '', url)
+}
+
+function chosenReplay() {
+  if (importedRun) return replay
+  return el('saved-run').value === 'fixture' || !recorded ? sample : recorded
+}
+
+function switchView(next, { push = false } = {}) {
+  if (busy || next === view) return
   view = next
   show('replay-panel', view === 'replay')
+  show('replay-bar', view === 'replay')
   show('studio-panel', view === 'studio')
   show('workflow', view === 'studio')
   show('page-context', view === 'replay')
@@ -213,38 +263,66 @@ function switchView(next) {
     else el(`${name}-tab`).removeAttribute('aria-current')
   }
   if (view === 'replay') {
+    revealedStage = null
     layout.classList.remove('single', 'final-stage')
+    replay = chosenReplay()
     presentReplay()
-    recordedRun ??= fetch('./night-market-replay.json').then(async response => response.ok ? response.json() : null).catch(() => null)
-    recordedRun.then(run => {
-      if (!run) return
-      show('saved-run-label', true)
-      if (importedRun || view !== 'replay' || el('saved-run').value !== 'live' || replay === run) return
-      replay = run
-      currentVersion = 'after'
-      presentReplay()
-    })
+    if (!recorded) {
+      recordedRun.then(run => {
+        if (!run || importedRun || view !== 'replay' || el('saved-run').value !== 'live' || replay === run) return
+        replay = run
+        presentReplay()
+      })
+    }
   } else {
     configRequest ??= live ? live.enabled().then(enabled => {
       el('vertex-option').disabled = !enabled
     }).catch(() => {}) : Promise.resolve()
     set('page-title', 'Playable Studio')
-    set('page-deck', selectedSource() === 'vertex'
-      ? 'Turn a creative brief into a playable prototype via Vertex AI'
-      : 'Walk through the five pipeline steps using a saved offline fixture (Orchard Sort)')
     const { spec, concept, image, artwork } = studio
     openGame(spec, concept, image, artwork)
     syncStudio()
   }
+  if (push) writeLocation(true)
+}
+
+function updateWorkflowFade() {
+  const nav = el('workflow')
+  if (!nav) return
+  const overflows = nav.scrollWidth > nav.clientWidth + 1
+  nav.dataset.fadeLeft = String(overflows && nav.scrollLeft > 2)
+  nav.dataset.fadeRight = String(overflows && nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2)
+}
+
+function revealWorkflowStep(button) {
+  const nav = el('workflow')
+  if (!nav || !button) return
+  if (nav.scrollWidth > nav.clientWidth + 1) {
+    if (button === nav.firstElementChild) {
+      nav.scrollLeft = 0
+    } else if (button === nav.lastElementChild) {
+      nav.scrollLeft = nav.scrollWidth - nav.clientWidth
+    } else {
+      const pad = 24
+      const navRect = nav.getBoundingClientRect()
+      const btnRect = button.getBoundingClientRect()
+      if (btnRect.left - pad < navRect.left) {
+        nav.scrollLeft -= navRect.left - (btnRect.left - pad)
+      } else if (btnRect.right + pad > navRect.right) {
+        nav.scrollLeft += (btnRect.right + pad) - navRect.right
+      }
+    }
+  }
+  updateWorkflowFade()
 }
 
 function syncStudio() {
   const isLive = selectedSource() === 'vertex'
-  set('provenance', isLive ? 'Vertex AI · Live requests' : 'Offline fixture · No model calls')
+  set('provenance', isLive ? 'Vertex AI · Live requests' : 'Offline sample · No model calls')
   set('page-deck', isLive
     ? 'Turn a creative brief into a playable prototype via Vertex AI'
-    : 'Walk through the five pipeline steps using a saved offline fixture (Orchard Sort)')
-  set('generate', isLive ? 'Generate three concepts' : 'Load fixture concepts')
+    : 'Step through brief, concepts, playable, verification and final with a saved sample (Orchard Sort)')
+  set('generate', isLive ? 'Generate three concepts' : 'Load sample concepts')
   el('brief').readOnly = !isLive
   el('criteria').readOnly = !isLive
   if (!isLive) {
@@ -261,6 +339,12 @@ function syncStudio() {
     button.toggleAttribute('data-complete', Boolean(available[name]) && index < activeIndex)
     if (name === stage) button.setAttribute('aria-current', 'step')
     else button.removeAttribute('aria-current')
+  }
+  if (view === 'studio' && stage !== revealedStage) {
+    revealedStage = stage
+    revealWorkflowStep(el(`step-${stage}`))
+  } else if (view === 'studio') {
+    updateWorkflowFade()
   }
   set('studio-heading', stage === 'brief' && !isLive ? 'Inspect the sample brief' : stages[stage])
   show('brief-form', stage === 'brief')
@@ -286,7 +370,7 @@ function syncStudio() {
   if (studio.referenceEvidence) set('art-review', studio.referenceEvidence.review.summary)
   else set('art-review', studio.artwork ? 'Final artwork applied' : '')
   el('decision-form').querySelector('[value=approved]').disabled = !studio.report?.passed
-  set('apply-art', isLive ? 'Generate artwork' : 'Apply fixture artwork')
+  set('apply-art', isLive ? 'Generate artwork' : 'Apply sample artwork')
   el('apply-art').disabled = Boolean(studio.artwork)
   set('art-help', isLive ? 'Supply a PNG, JPEG or WebP style reference under 1 MB.' : 'Apply the original Orchard Sort artwork to the verified board.')
   el('studio-checks').replaceChildren(...(studio.report ? [summary(studio.report)] : []))
@@ -330,6 +414,8 @@ function openStage(next) {
 }
 
 for (const name of Object.keys(stages)) el(`step-${name}`).addEventListener('click', () => openStage(name))
+el('workflow').addEventListener('scroll', updateWorkflowFade, { passive: true })
+window.addEventListener('resize', updateWorkflowFade, { passive: true })
 el('finish').addEventListener('click', () => openStage('final'))
 
 const inputs = () => ({ brief: studio.brief, criteria: studio.criteria, concept: studio.concept, records })
@@ -353,10 +439,11 @@ el('brief-form').addEventListener('submit', event => {
     } else next.concepts = exampleConcepts
     studio = next
     stage = 'concepts'
+    el('reason').value = ''
     openGame(null)
     const memoryCount = memoryContext(records, inputs(), 'on', source).length
     if (source === 'fixture') {
-      return 'Fixture concepts loaded. Select a concept to build its board.'
+      return 'Three sample concepts loaded'
     }
     return `Three concepts generated · ${memoryCount} relevant trial notes`
   })
@@ -369,6 +456,8 @@ function selectConcept(concept) {
     const spec = result ? result.data : fixtureDraft(concept, concept === exampleConcepts[0])
     studio = { source, brief, criteria, concepts, concept, spec, run: run.filter(entry => entry.stage === 'Concepts') }
     if (result) studio.run.push(trace('Prototype', result))
+    // An unsaved approval or rejection reason belongs to the previous concept, never to this one.
+    el('reason').value = ''
     stage = 'playable'
     openGame(spec, concept)
     return 'Prototype ready to play and validate'
@@ -426,7 +515,7 @@ el('apply-art').addEventListener('click', () => {
       studio.artwork = 'Nano Banana 3 · Reference-guided artwork'
     } else studio.artwork = 'Original interface artwork'
     openGame(studio.spec, studio.concept, studio.image, studio.artwork)
-    return 'Final artwork applied. The board is ready to replay.'
+    return 'The board is ready to download as a replay.'
   })
 })
 
@@ -486,6 +575,7 @@ el('import').addEventListener('change', async event => {
     el('saved-run').selectedIndex = -1
     currentVersion = 'after'
     presentReplay()
+    writeLocation(false)
     set('replay-status', '')
   } catch (error) {
     set('replay-status', error.message)
@@ -497,6 +587,7 @@ el('import').addEventListener('change', async event => {
 function resetStudio() {
   studio = { source: selectedSource() }
   stage = 'brief'
+  el('reason').value = ''
   openGame(null)
   syncStudio()
   set('studio-status', '')
@@ -510,16 +601,41 @@ for (const field of ['brief', 'criteria']) {
 }
 el('saved-run').addEventListener('change', async () => {
   importedRun = false
-  replay = el('saved-run').value === 'fixture' ? sample : await recordedRun
+  if (el('saved-run').value === 'live') await recordedRun
+  replay = chosenReplay()
   currentVersion = 'after'
   presentReplay()
+  writeLocation(false)
 })
-for (const name of ['replay', 'studio']) el(`${name}-tab`).addEventListener('click', () => switchView(name))
-el('open-studio').addEventListener('click', () => switchView('studio'))
+// Pressing the active tab or version again keeps the current board and its progress.
+for (const name of ['replay', 'studio']) el(`${name}-tab`).addEventListener('click', () => switchView(name, { push: true }))
+el('open-studio').addEventListener('click', () => switchView('studio', { push: true }))
 for (const version of ['before', 'after']) {
   el(version).addEventListener('click', () => {
+    if (version === currentVersion) return
     currentVersion = version
     presentReplay()
+    writeLocation(false)
   })
 }
-switchView(new URLSearchParams(location.search).has('replay') ? 'replay' : 'studio')
+
+function applyLocation() {
+  const wanted = readLocation()
+  if (!importedRun) el('saved-run').value = wanted.run
+  currentVersion = wanted.version
+  if (wanted.view !== view) switchView(wanted.view)
+  else if (view === 'replay') {
+    replay = chosenReplay()
+    presentReplay()
+  }
+}
+window.addEventListener('popstate', applyLocation)
+
+const initial = readLocation()
+recorded = initial.view === 'replay' && initial.run === 'live' ? await recordedRun : null
+recordedRun.then(run => {
+  recorded = run
+  if (run) show('saved-run-label', true)
+})
+applyLocation()
+document.body.dataset.view = 'ready'
